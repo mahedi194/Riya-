@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Riya</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    background: radial-gradient(circle at top, #ffb3c1, #ff77a9);
+    font-family: "Poppins", sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+    padding:15px;
+    color:white;
+}
+
+#topText {
+    font-size:24px;
+    font-family: 'Pacifico', cursive;
+    color:#ffe4f1;
+    text-shadow:0 0 15px #ff77a9,0 0 25px #ff4f7b;
+    margin-bottom:20px;
+}
+
+#startBtn {
+    padding:18px 28px;
+    background:#ff4f7b;
+    border:none;
+    border-radius:20px;
+    font-size:20px;
+    font-weight:bold;
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 20px #ff77a9;
+    animation:pulse 1.5s infinite;
+    transition:0.3s;
+    margin-bottom:25px;
+}
+
+#startBtn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px #ffb3c1;
+}
+
+@keyframes pulse {
+    0% { transform:scale(1); }
+    50% { transform:scale(1.05); }
+    100% { transform:scale(1); }
+}
+
+#lyrics {
+    font-size:22px;
+    display:none;
+    white-space:pre-line;
+    line-height:1.5;
+    color:#ffe4f1;
+    text-shadow:0 0 10px #ff77a9, 0 0 20px #ff4f7b;
+    margin-bottom:20px;
+    font-family: 'Pacifico', cursive;
+}
+
+/* Envelope Container (Hidden Initially) */
+#envelopeBox {
+    display:none;
+    margin-top:20px;
+}
+
+/* Envelope Style */
+.envelope {
+    width: 350px;
+    height: 220px;
+    background: #ffffff;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    margin:0 auto;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Envelope Flap */
+.envelope::before {
+    content: "";
+    width: 120%;
+    height: 150px;
+    background: #ffd7e2;
+    position: absolute;
+    top: -90px;
+    left: -10%;
+    transform: rotate(-12deg);
+    border-bottom: 4px solid #ff9bb6;
+}
+
+/* Message From Envelope */
+.message {
+    position: absolute;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80%;
+    padding: 18px 20px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #ff007f;
+    font-size: 20px;
+    font-weight:bold;
+    text-align:center;
+    font-family:'Pacifico', cursive;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.20);
+    opacity:0;
+    animation: slideUp 1.2s ease-out forwards;
+}
+
+@keyframes slideUp {
+    0% { top: 180px; opacity: 0; }
+    100% { top: 40px; opacity: 1; }
+}
+
+/* Heart Floating */
+.heart {
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:#ff77a9;
+    transform: rotate(-45deg);
+    top:100%;
+    animation:float 4s linear infinite;
+    z-index:0;
+    cursor:pointer;
+}
+
+.heart:before,
+.heart:after {
+    content:"";
+    position:absolute;
+    width:20px;
+    height:20px;
+    background:#ff77a9;
+    border-radius:50%;
+}
+
+.heart:before { top:-10px; left:0; }
+.heart:after { left:10px; top:0; }
+
+@keyframes float {
+    0% { transform: translateY(0) rotate(-45deg); opacity:1; }
+    100% { transform: translateY(-600px) rotate(-45deg); opacity:0; }
+}
+
+/* Heart Explode */
+.explode {
+    transform: scale(2) rotate(20deg);
+    opacity:0;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+    <div id="topText">✨ RIYA THIS IS FOR YOU 😊 ✨</div>
+    <button id="startBtn">😊 TAP TO START 😊</button>
+
+    <div id="lyrics"></div>
+
+    <!-- Envelope Box Added Here -->
+    <div id="envelopeBox">
+        <div class="envelope">
+            <div class="message" id="finalEnvelopeMsg"></div>
+        </div>
+    </div>
+
+</div>
+
+<audio id="song" src="music.mp3"></audio>
+
+<script>
+const lyricsTimeline = [
+    { time: 0, text: "🥹 Tomar chirchena\nPother oi seema chhariye" },
+    { time: 6, text: "🥺Ei prem buke dhore\nAmi hoyto jabo hariye🌸" },
+    { time: 14, text: "👀Chokher gobhire\nTobu miche ichhe joriye🫶" },
+    { time: 18, text: "😩Ekbar shudhu\nEktibar hatta dao barie....😌🌸" }
+];
+
+const btn = document.getElementById("startBtn");
+const lyricsDiv = document.getElementById("lyrics");
+const envelopeBox = document.getElementById("envelopeBox");
+const finalEnvelopeMsg = document.getElementById("finalEnvelopeMsg");
+const song = document.getElementById("song");
+const topText = document.getElementById("topText");
+
+btn.onclick = () => {
+    btn.style.display = "none";
+    topText.style.display = "none";
+    lyricsDiv.style.display = "block";
+
+    song.play();
+
+    let i=0;
+    song.ontimeupdate = () => {
+
+        if (i < lyricsTimeline.length && song.currentTime >= lyricsTimeline[i].time) {
+            lyricsDiv.innerText = lyricsTimeline[i].text;
+            i++;
+        }
+
+        // END of Song → Show Envelope
+        if (song.currentTime >= song.duration - 0.5) {
+            lyricsDiv.style.display = "none";
+            envelopeBox.style.display = "block";
+            finalEnvelopeMsg.innerHTML = "😔 Sorry Riya...\n❤️ Tumi sotti khub Pretty ❤️\nAmar vulgulo maaf kore dio...";
+        }
+    };
+
+    // Floating Hearts
+    for(let h=0; h<15; h++){
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.style.left = Math.random()*100 + "%";
+        heart.style.animationDuration = (3+Math.random()*3) + "s";
+
+        heart.addEventListener("click", () => {
+            heart.classList.add("explode");
+            setTimeout(() => heart.remove(), 300);
+        });
+
+        document.body.appendChild(heart);
+    }
+};
+</script>
+
+</body>
+</html>
